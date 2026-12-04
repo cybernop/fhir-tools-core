@@ -37,4 +37,6 @@ class PackageList(BaseModel):
     canonical: AnyUrl
     title: str
     introduction: str
-    list: list[PackageListCiBuildEntry | PackageListSpecificEntry] = []
+    list_: list[PackageListCiBuildEntry | PackageListSpecificEntry] = Field(
+        serialization_alias="list", validation_alias=AliasChoices("list"), default=[]
+    )
